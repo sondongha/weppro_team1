@@ -1,0 +1,136 @@
+<head>
+    <meta charset="UTF-8">
+    <title>범주 찾기</title>
+
+    <style>
+        body {
+            text-align: center;
+        }
+
+        table {
+            margin: auto;
+        }
+
+        td {
+            width: 120px;
+            height: 100px;
+            font-size: 30px;
+            text-align: center;
+        }
+
+        .red {
+            color: red;
+        }
+
+        .blue {
+        color: blue;
+        }
+
+        button {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>
+        빨간색 글씨의 범주에 해당되는 것을<br>
+        오른쪽에서 찾아 동그라미(O)로 표시하세요.
+    </h2>
+
+    <table border="1">
+        <tr>
+            <td class="red">동물</td>
+            <td>부산</td>
+            <td>돼지</td>
+            <td>나비</td>
+            <td>딸기</td>
+        </tr>
+
+        <tr>
+            <td class="red">식물</td>
+            <td>개나리</td>
+            <td>잠자리</td>
+            <td>여름</td>
+            <td>토끼</td>
+        </tr>
+
+        <tr>
+            <td class="red">필기구</td>
+            <td>연필</td>
+            <td>종이컵</td>
+            <td>선풍기</td>
+            <td>우유</td>
+        </tr>
+
+        <tr>
+            <td class="red">바다</td>
+            <td>빨강</td>
+            <td>봄</td>
+            <td>조개</td>
+            <td>나무</td>
+        </tr>
+
+        <tr>
+            <td class="red">화장실</td>
+            <td>그릇</td>
+            <td>의자</td>
+            <td>칫솔</td>
+            <td>컴퓨터</td>
+        </tr>
+    </table>
+    <br>
+<button id="submitBtn">제출하기</button>
+<script>
+    let answer = ["돼지", "개나리", "연필", "조개", "칫솔"];
+
+    let box = document.querySelectorAll("td");
+    let submitBtn = document.querySelector("#submitBtn");
+
+    let count = 0;
+
+    for (let i = 0; i < box.length; i++) {
+        box[i].addEventListener("click", function() {
+
+            let word = box[i].innerText;
+
+            if (box[i].className == "red") {
+                return;
+            }
+
+            if (answer.includes(word)) {
+                if (box[i].innerText.includes("(O)") == false) {
+                    box[i].innerText = word + " (O)";
+                    box[i].className = "blue";
+                }
+            } else {
+                alert("틀렸습니다.");
+            }
+
+        });
+    }
+
+    submitBtn.addEventListener("click", function() {
+        count = 0;
+
+        for (let i = 0; i < box.length; i++) {
+            if (box[i].innerText.includes("(O)")) {
+                count++;
+            }
+        }
+
+        alert("전체 5문제 중에 " + count + "문제 맞췄습니다.");
+
+        for (let i = 0; i < box.length; i++) {
+            box[i].innerText = box[i].innerText.replace(" (O)", "");
+
+            if (box[i].className == "blue") {
+                box[i].className = "";
+            }
+        }
+
+        location.href = "mainpage.html";
+    });
+</script>
+</body>
+</html>

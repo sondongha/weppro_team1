@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>인지 능력 검사</title>
+  <style>
+    body { text-align: center; font-family: sans-serif; }
+    .box { width: 100px; height: 100px; border: 1px solid #000; margin: 10px auto; }
+    .item { display: inline-block; border: 1px solid #ccc; padding: 10px; margin: 5px; }
+    input { transform: scale(1.5); }
+  </style>
+</head>
+<body>
+  <a href="mainpage.html"><button>홈</button></a>
+  <h1>인지능력검사</h1>
+  <div id="view"></div>
+  <button onclick="check()" style="margin-top:20px; padding:10px;">결과 확인</button>
+
+<script>
+  const colors = ['red', 'blue', 'yellow', 'green', 'purple'];
+  const names = ['빨강', '파랑', '노랑', '초록', '보라'];
+  let quiz = [];
+
+  function start() {
+    const $v = document.querySelector('#view');
+    const c = [...colors].sort(() => Math.random() - 0.5);
+    const n = [...names].sort(() => Math.random() - 0.5);
+
+    for (let i = 0; i < 5; i++) {
+      quiz.push({ c: c[i], n: n[i] });
+      $v.innerHTML += `
+        <div class="item">
+          <div class="box" style="background-color:${c[i]}"></div>
+          <b>${n[i]}</b><br>
+          <input type="radio" name="q${i}" value="O">O
+          <input type="radio" name="q${i}" value="X">X
+        </div>`;
+    }
+  }
+
+  function check() {
+    let score = 0;
+    for (let i = 0; i < 5; i++) {
+      const ans = document.querySelector(`input[name="q${i}"]:checked`);
+      if (!ans) return alert("모두 선택해주세요.");
+      
+      const isOk = colors.indexOf(quiz[i].c) === names.indexOf(quiz[i].n);
+      if (ans.value === (isOk ? 'O' : 'X')) score++;
+    }
+    alert(`결과: 5문제 중 ${score}문제 정답`);
+    location.reload();
+  }
+  start();
+</script>
+
+</body>
+</html>
